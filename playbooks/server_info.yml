@@ -1,7 +1,7 @@
 ---
 - name: Collect AWS Ubuntu Server Information
   hosts: all
-  become: yes
+  become: false
   gather_facts: yes
 
   tasks:
