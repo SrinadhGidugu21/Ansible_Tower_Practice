@@ -1,1 +1,51 @@
+---
+- name: Collect AWS Ubuntu Server Information
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  tasks:
+
+    - name: Display server hostname
+      debug:
+        msg: "Hostname: {{ ansible_hostname }}"
+
+    - name: Display operating system
+      debug:
+        msg: "Operating System: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Display kernel version
+      debug:
+        msg: "Kernel Version: {{ ansible_kernel }}"
+
+    - name: Display IP address
+      debug:
+        msg: "IP Address: {{ ansible_default_ipv4.address }}"
+
+    - name: Check server uptime
+      command: uptime
+      register: server_uptime
+      changed_when: false
+
+    - name: Display uptime
+      debug:
+        var: server_uptime.stdout
+
+    - name: Check memory utilization
+      command: free -h
+      register: memory_info
+      changed_when: false
+
+    - name: Display memory information
+      debug:
+        var: memory_info.stdout
+
+    - name: Check disk utilization
+      command: df -h
+      register: disk_info
+      changed_when: false
+
+    - name: Display disk information
+      debug:
+        var: disk_info.stdout
 
