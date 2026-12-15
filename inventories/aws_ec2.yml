@@ -1,1 +1,2 @@
-
+[AWS Servers]
+ansible_host=16.179.161.9 ansible_user=ubuntu
